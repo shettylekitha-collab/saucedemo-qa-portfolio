@@ -48,7 +48,7 @@ A small QA project on the public demo shop [Sauce Demo](https://www.saucedemo.co
 Requirements: Node.js 18 or newer.
 
 ```bash
-git clone https://github.com/YOUR-USERNAME/saucedemo-qa-portfolio.git
+git clone https://github.com/shettylekitha-collab/saucedemo-qa-portfolio.git
 cd saucedemo-qa-portfolio
 npm install
 npx playwright install chromium
