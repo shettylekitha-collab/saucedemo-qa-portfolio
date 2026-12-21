@@ -40,7 +40,7 @@ A small QA project on the public demo shop [Sauce Demo](https://www.saucedemo.co
 ├── pages/            # Page Objects (Login, Inventory, Cart, Checkout)
 ├── tests/            # Playwright specs
 ├── playwright.config.ts
-└── .github/workflows/playwright.yml
+└── .github/workflows/playwright.yml 
 ```
 
 ## How to run

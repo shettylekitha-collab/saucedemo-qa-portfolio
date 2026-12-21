@@ -1,4 +1,5 @@
 import { Page, Locator } from '@playwright/test';
+import type { CheckoutInfo } from '../test-data/checkout';
 
 export class CheckoutPage {
   readonly firstName: Locator;
@@ -7,6 +8,10 @@ export class CheckoutPage {
   readonly continueButton: Locator;
   readonly finishButton: Locator;
   readonly completeHeader: Locator;
+  readonly errorMessage: Locator;
+  readonly itemTotal: Locator;
+  readonly tax: Locator;
+  readonly total: Locator;
 
   constructor(private readonly page: Page) {
     this.firstName = page.getByTestId('firstName');
@@ -15,12 +20,20 @@ export class CheckoutPage {
     this.continueButton = page.getByTestId('continue');
     this.finishButton = page.getByTestId('finish');
     this.completeHeader = page.getByTestId('complete-header');
+    this.errorMessage = page.getByTestId('error');
+    this.itemTotal = page.getByTestId('subtotal-label');
+    this.tax = page.getByTestId('tax-label');
+    this.total = page.getByTestId('total-label');
   }
 
-  async fillInformation(first: string, last: string, zip: string) {
-    await this.firstName.fill(first);
-    await this.lastName.fill(last);
-    await this.postalCode.fill(zip);
+  async goto() {
+    await this.page.goto('/checkout-step-one.html');
+  }
+
+  async fillInformation(info: CheckoutInfo) {
+    await this.firstName.fill(info.firstName);
+    await this.lastName.fill(info.lastName);
+    await this.postalCode.fill(info.postalCode);
     await this.continueButton.click();
   }
 

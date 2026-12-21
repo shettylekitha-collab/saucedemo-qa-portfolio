@@ -1,23 +1,21 @@
-import { test, expect } from '@playwright/test';
-import { LoginPage } from '../pages/LoginPage';
-import { InventoryPage } from '../pages/InventoryPage';
+import { test, expect } from '../fixtures';
+import { users } from '../test-data/users';
 
 test.describe('Products', () => {
-  test.beforeEach(async ({ page }) => {
-    const loginPage = new LoginPage(page);
-    await loginPage.goto();
-    await loginPage.login('standard_user', 'secret_sauce');
+  test.beforeEach(async ({ loginAs }) => {
+    await loginAs(users.standard);
   });
 
-  test('TC-06: sort products by price (low to high)', async ({ page }) => {
-    const inventoryPage = new InventoryPage(page);
+  test(
+    'TC-06: sort products by price (low to high)',
+    { tag: '@regression' },
+    async ({ inventoryPage }) => {
+      await inventoryPage.sortBy('lohi');
 
-    await inventoryPage.sortBy('lohi');
-
-    const prices = await inventoryPage.getPrices();
-    const sorted = [...prices].sort((a, b) => a - b);
-    expect(prices).toEqual(sorted);
-    expect(prices[0]).toBe(7.99);
-    expect(prices[prices.length - 1]).toBe(49.99);
-  });
+      const prices = await inventoryPage.getPrices();
+      expect(prices).toEqual([...prices].sort((a, b) => a - b));
+      expect(prices[0]).toBe(7.99);
+      expect(prices[prices.length - 1]).toBe(49.99);
+    }
+  );
 });

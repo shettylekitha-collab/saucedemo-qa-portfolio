@@ -6,7 +6,10 @@
   "directories": {
     "doc": "docs"
   },
-  "scripts": {},
+  "scripts": {"test": "playwright test",
+    "test:smoke": "playwright test --grep @smoke",
+    "test:regression": "playwright test --grep @regression",
+    "test:known-bugs": "playwright test --grep @known-bug"},
   "keywords": [],
   "author": "",
   "license": "ISC",

@@ -1,29 +1,65 @@
-import { test, expect } from '@playwright/test';
-import { LoginPage } from '../pages/LoginPage';
-import { InventoryPage } from '../pages/InventoryPage';
+import { test, expect } from '../fixtures';
+import { users } from '../test-data/users';
 
 test.describe('Login', () => {
-  test('TC-01: login with valid credentials', async ({ page }) => {
-    const loginPage = new LoginPage(page);
-    const inventoryPage = new InventoryPage(page);
+  test(
+    'TC-01: login with valid credentials',
+    { tag: ['@smoke', '@regression'] },
+    async ({ loginAs, page, inventoryPage }) => {
+      await loginAs(users.standard);
 
-    await loginPage.goto();
-    await loginPage.login('standard_user', 'secret_sauce');
+      await expect(page).toHaveURL(/inventory\.html/);
+      await expect(inventoryPage.title).toHaveText('Products');
+      await expect(inventoryPage.items).toHaveCount(6);
+    }
+  );
 
-    await expect(page).toHaveURL(/inventory\.html/);
-    await expect(inventoryPage.title).toHaveText('Products');
-    await expect(inventoryPage.items).toHaveCount(6);
-  });
+  const negativeCases = [
+    {
+      id: 'TC-02',
+      title: 'invalid password shows error',
+      username: users.standard.username,
+      password: 'wrong_password',
+      error: 'Username and password do not match any user in this service',
+      smoke: true,
+    },
+    {
+      id: 'TC-03',
+      title: 'locked-out user is refused',
+      username: users.lockedOut.username,
+      password: users.lockedOut.password,
+      error: 'Sorry, this user has been locked out.',
+      smoke: false,
+    },
+    {
+      id: 'TC-04',
+      title: 'empty credentials show username error',
+      username: '',
+      password: '',
+      error: 'Username is required',
+      smoke: false,
+    },
+    {
+      id: 'TC-04',
+      title: 'missing password shows password error',
+      username: users.standard.username,
+      password: '',
+      error: 'Password is required',
+      smoke: false,
+    },
+  ];
 
-  test('TC-02: login with invalid password shows error', async ({ page }) => {
-    const loginPage = new LoginPage(page);
+  for (const c of negativeCases) {
+    test(
+      `${c.id}: ${c.title}`,
+      { tag: c.smoke ? ['@smoke', '@regression'] : ['@regression'] },
+      async ({ loginPage, page }) => {
+        await loginPage.goto();
+        await loginPage.login(c.username, c.password);
 
-    await loginPage.goto();
-    await loginPage.login('standard_user', 'wrong_password');
-
-    await expect(page).toHaveURL('/');
-    await expect(loginPage.errorMessage).toContainText(
-      'Username and password do not match any user in this service'
+        await expect(page).toHaveURL('/');
+        await expect(loginPage.errorMessage).toContainText(c.error);
+      }
     );
-  });
+  }
 });
