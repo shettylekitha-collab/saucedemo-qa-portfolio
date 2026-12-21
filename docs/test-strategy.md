@@ -59,17 +59,31 @@ Priorities in the test cases follow these scores: score 6 is **Critical/High**, 
 
 Not every test is automated. A test is automated when it covers a high-risk flow, runs often, and has stable, deterministic results.
 
-| Automated | Reason |
-|---|---|
-| TC-01 Login (valid) | Gate for every other flow, highest run frequency |
-| TC-02 Login (invalid) | Core negative case for authentication |
-| TC-08 Add to cart | Prerequisite for the purchase flow |
-| TC-11 Checkout (happy path) | Highest business risk (R1), run on every build |
-| TC-06 Sort by price | Data logic that is easy to check programmatically |
+| Automated | Reason | Tags |
+|---|---|---|
+| TC-01 Login (valid) | Gate for every other flow, highest run frequency | smoke, regression |
+| TC-02 Login (invalid password) | Core negative case for authentication | smoke, regression |
+| TC-03 Locked-out user | Account blocking is a business rule | regression |
+| TC-04 Empty credentials (2 checks) | Cheap data-driven validation checks | regression |
+| TC-06 Sort by price | Data logic that is easy to check programmatically | regression |
+| TC-08 Add to cart | Prerequisite for the purchase flow | smoke, regression |
+| TC-11 Checkout (happy path) | Highest business risk (R1), run on every build | smoke, regression |
+| TC-13 Order total | Calculation logic (R2) that is error-prone by hand | regression |
 
-Kept manual for now: cases with low risk, low run frequency, or a visual judgment (TC-05, TC-07, TC-15), and cases whose value is mostly in exploration.
+Kept manual for now: TC-05, TC-07, TC-09, TC-10, TC-12, TC-14 and TC-15. They have low risk, low run frequency, or need visual judgment.
 
-**Principles:** independent tests that can run in any order, Page Object Model, locators based on `data-test` attributes, no fixed waits (Playwright auto-waiting), and one clear assertion goal per test.
+**Known-bug tests:** each defect found with `problem_user` has an automated test that describes the expected behavior and is marked as an expected failure (`test.fail()`). While the bug exists, the test fails as expected and the run stays green. When the bug is fixed, the test starts passing and Playwright reports it, which tells the team to remove the marker and retest.
+
+**Test suites**
+
+| Suite | Command | Tests |
+|---|---|---|
+| Smoke | `npm run test:smoke` | 4 |
+| Regression | `npm run test:regression` | 9 |
+| Known bugs | `npm run test:known-bugs` | 3 |
+| All | `npm test` | 12 |
+
+**Principles:** independent tests that can run in any order, Page Object Model, custom fixtures for page objects and login, test data kept apart from test logic, locators based on `data-test` attributes, no fixed waits (Playwright auto-waiting), and one clear assertion goal per test.
 
 ## 6. Test environment and data
 

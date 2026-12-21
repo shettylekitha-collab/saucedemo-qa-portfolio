@@ -23,7 +23,7 @@ The release criteria are not met. Two open defects have severity **High**, and r
 | 1 | 100% of Critical and High priority test cases executed | 15 of 15 executed |
 | 2 | All Critical and High priority test cases pass |15 of 15 passed |
 | 3 | No open Critical or High severity defects | 2 open High defects (BUG-02, BUG-03) | **Not met** |
-| 4 | Automated smoke suite passes in CI | 5 of 5 passed | Met |
+| 4 | Automated smoke suite passes in CI | 4 of 4 smoke tests passed | Met |
 | 5 | Open Medium and Low defects documented, risk accepted | BUG-01 documented, risk acceptance pending | Pending |
 
 > Fill in the _italic_ cells from the Status fields in [test-cases.md](test-cases.md). All test cases are executed with `standard_user`; defects found with `problem_user` are in [bug-reports.md](bug-reports.md).
@@ -37,7 +37,7 @@ The release criteria are not met. Two open defects have severity **High**, and r
 | Passed | _15_ |
 | Failed | _0_ |
 | Blocked / not run | _0_ |
-| Automated tests (Playwright) | 5 run, 5 passed |
+| Automated tests (Playwright) | 12 run: 9 regression tests passed; 3 known-bug tests failed as expected |
 | Requirements covered by at least one test | 10 of 10 |
 
 Details per requirement: [traceability-matrix.md](traceability-matrix.md).
@@ -54,7 +54,7 @@ Details per requirement: [traceability-matrix.md](traceability-matrix.md).
 
 - **Purchase flow (risk R1):** BUG-03 affects the highest-risk flow. Until it is fixed, affected users cannot complete an order.
 - **Coverage limits:** only Chromium was tested. Other browsers, mobile devices, performance and security testing are out of scope (see the strategy).
-- **Automation:** the automated suite covers the 5 highest-risk flows with `standard_user`. It does not yet cover the defects, which were found manually.
+- - **Automation:** the regression suite (9 tests) covers the highest-risk flows with `standard_user` and passes. Three known-bug tests, one per open defect, still fail as expected, which confirms that BUG-01, BUG-02 and BUG-03 are reproducible in the current build.
 
 ## 6. Conditions to change the decision to Go
 

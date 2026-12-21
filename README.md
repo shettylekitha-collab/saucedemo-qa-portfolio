@@ -10,35 +10,51 @@ A small QA project on the public demo shop [Sauce Demo](https://www.saucedemo.co
 |---|---|---|
 | Manual test cases | 15 documented cases (login, products, cart, checkout, logout, access control) | [docs/test-cases.md](docs/test-cases.md) |
 | Bug reports | 3 defects found with `problem_user`, with steps, expected/actual results and screenshots | [docs/bug-reports.md](docs/bug-reports.md) |
-| Test automation | 5 Playwright tests mapped to the manual cases, using the Page Object Model | [tests/](tests/) |
+| Test automation | 12 Playwright tests (smoke, regression, known-bug) using the Page Object Model and custom fixtures| [tests/](tests/) |
 | CI | GitHub Actions runs the tests on every push | [.github/workflows](.github/workflows) |
+
+## Documentation
+
+| Document | Content |
+|---|---|
+| [Test strategy](docs/test-strategy.md) | Scope, risk assessment, automation approach, release criteria |
+| [Acceptance criteria](docs/acceptance-criteria.md) | User stories with Gherkin scenarios |
+| [Test cases](docs/test-cases.md) | 15 manual test cases |
+| [Traceability matrix](docs/traceability-matrix.md) | Requirement, test case, automated test, defect |
+| [Bug reports](docs/bug-reports.md) | 3 defects with evidence |
+| [Release report](docs/release-report.md) | Sample Go/No-Go recommendation |
 
 ## Automated tests
 
-| Test | Manual case | Covers |
+12 Playwright tests, run in CI on every push.
+
+| Suite | Tests | Purpose |
 |---|---|---|
-| Login with valid credentials | TC-01 | Successful login, redirect, 6 products shown |
-| Login with invalid password | TC-02 | Error message, user stays on login page |
-| Sort products by price (low to high) | TC-06 | Sort order and lowest/highest price |
-| Add a single product to the cart | TC-08 | Cart badge, Remove button, cart content |
-| Complete checkout (happy path) | TC-11 | Full purchase flow to confirmation page |
+| Smoke (`@smoke`) | 4 | Login, invalid login, add to cart, checkout |
+| Regression (`@regression`) | 9 | Smoke plus locked-out user, empty credentials, sorting, order total |
+| Known bugs (`@known-bug`) | 3 | One test per open defect, marked as expected failure until fixed |
+
+Manual test cases automated: TC-01, 02, 03, 04, 06, 08, 11, 13 (8 of 15).
+
+## Tech stack
 
 ## Tech stack
 
 - [Playwright](https://playwright.dev) with TypeScript
-- Page Object Model (`pages/`)
+- Page Object Model and custom fixtures
+- Test data kept separate from test logic
+- Tags for smoke, regression and known-bug suites
 - GitHub Actions for CI
 
 ## Project structure
 
 ```
 .
-├── docs/
-│   ├── test-cases.md
-│   ├── bug-reports.md
-│   └── screenshots/
-├── pages/            # Page Objects (Login, Inventory, Cart, Checkout)
-├── tests/            # Playwright specs
+├── docs/                 # strategy, test cases, acceptance criteria, traceability, bug and release reports
+├── fixtures/             # custom Playwright fixtures (page objects, login)
+├── pages/                # Page Objects
+├── test-data/            # users, products, checkout data
+├── tests/                # Playwright specs
 ├── playwright.config.ts
 └── .github/workflows/playwright.yml 
 ```
@@ -48,11 +64,12 @@ A small QA project on the public demo shop [Sauce Demo](https://www.saucedemo.co
 Requirements: Node.js 18 or newer.
 
 ```bash
-git clone https://github.com/shettylekitha-collab/saucedemo-qa-portfolio.git
-cd saucedemo-qa-portfolio
-npm install
-npx playwright install chromium
-npx playwright test
+npm test                    # all 12 tests
+npm run test:smoke          # 4 smoke tests
+npm run test:regression     # 9 regression tests
+npm run test:known-bugs     # 3 known-bug tests
+npx playwright test --headed
+npx playwright show-report
 ```
 
 Useful commands:
