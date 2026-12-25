@@ -26,7 +26,7 @@ Links each requirement to its user story, manual test case, automated test, and 
 | Requirements with an automated regression test | 6 of 10 (REQ-01, 02, 04, 05, 06, 08) |
 | Manual test cases | 15 |
 | Manual test cases automated | 8 of 15 (TC-01, 02, 03, 04, 06, 08, 11, 13) |
-| Automated tests in total | 12 (9 regression, 3 known-bug) |
+| Automated tests in total | 19 (9 regression, 3 known-bug, 5 API, 2 accessibility) |
 | Requirements with defects found | 4 (REQ-03, REQ-04, REQ-06, REQ-07) |
 
 ## Test case to requirement (reverse view)
@@ -58,3 +58,13 @@ Every test case maps to a requirement, and every requirement has at least one te
 | BUG-01 | `problem_user` | REQ-03 | TC-05 |
 | BUG-02 | `problem_user` | REQ-04 | TC-06, TC-07 |
 | BUG-03 | `problem_user` | REQ-06, REQ-07 | TC-11, TC-12 |
+
+## Additional automated checks
+
+These tests are not mapped to Sauce Demo requirements.
+
+| Test | Area | Purpose |
+|---|---|---|
+| API-01 to API-05 | API (JSONPlaceholder) | List, single resource, filter, create, unknown resource (404) |
+| A11Y-01 | Accessibility | Login page: no critical WCAG 2.0 A/AA violations |
+| A11Y-02 | Accessibility | Products page: no critical WCAG 2.0 A/AA violations |

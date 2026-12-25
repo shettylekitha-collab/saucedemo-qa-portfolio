@@ -37,7 +37,7 @@ The release criteria are not met. Two open defects have severity **High**, and r
 | Passed | _15_ |
 | Failed | _0_ |
 | Blocked / not run | _0_ |
-| Automated tests (Playwright) | 12 run: 9 regression tests passed; 3 known-bug tests failed as expected |
+| Automated tests (Playwright) | 19 run: 9 regression, 5 API and 2 accessibility tests passed; 3 known-bug tests failed as expected |
 | Requirements covered by at least one test | 10 of 10 |
 
 Details per requirement: [traceability-matrix.md](traceability-matrix.md).

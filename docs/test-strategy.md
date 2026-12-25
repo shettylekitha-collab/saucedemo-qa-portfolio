@@ -37,6 +37,8 @@ This document describes how the quality of the application is assessed: what is 
 | End-to-end regression | Automated with Playwright (TypeScript) | `tests/` |
 | Exploratory testing | Time-boxed sessions with `problem_user` to find defects outside scripted cases | [bug-reports.md](bug-reports.md) |
 | Smoke testing | Automated critical-path checks after every change (login, cart, checkout) | CI |
+| API testing | Automated Playwright tests on a public practice API (JSONPlaceholder): status codes, response structure, filtering, create and error cases | `tests/api/` |
+| Accessibility testing | Automated axe-core scans (WCAG 2.0 A and AA) of the login and products pages; the build fails on critical violations | `tests/a11y/` |
 
 ## 4. Risk assessment
 
@@ -76,12 +78,20 @@ Kept manual for now: TC-05, TC-07, TC-09, TC-10, TC-12, TC-14 and TC-15. They ha
 
 **Test suites**
 
+**Test suites**
+
 | Suite | Command | Tests |
 |---|---|---|
 | Smoke | `npm run test:smoke` | 4 |
-| Regression | `npm run test:regression` | 9 |
+| Regression | `npm run test:regression` | 9 (includes smoke) |
 | Known bugs | `npm run test:known-bugs` | 3 |
-| All | `npm test` | 12 |
+| API | `npm run test:api` | 5 |
+| Accessibility | `npm run test:a11y` | 2 |
+| All | `npm test` | 19 |
+
+**API tests:** Sauce Demo has no public API, so the API tests run against JSONPlaceholder, a public practice API. They show the approach (status codes, structure, filters, creation, error handling) and are not part of the Sauce Demo requirements.
+
+**CI stages:** every push and pull request runs the smoke suite for fast feedback. On pushes to `main`, a nightly schedule (05:00 UTC) and manual runs, the full suite (19 tests) runs after smoke passes. HTML reports are stored as downloadable artifacts for 14 days.
 
 **Principles:** independent tests that can run in any order, Page Object Model, custom fixtures for page objects and login, test data kept apart from test logic, locators based on `data-test` attributes, no fixed waits (Playwright auto-waiting), and one clear assertion goal per test.
 

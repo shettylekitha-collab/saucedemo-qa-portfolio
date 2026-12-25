@@ -26,14 +26,23 @@ A small QA project on the public demo shop [Sauce Demo](https://www.saucedemo.co
 
 ## Automated tests
 
-12 Playwright tests, run in CI on every push.
+19 Playwright tests, run in CI.
 
 | Suite | Tests | Purpose |
 |---|---|---|
 | Smoke (`@smoke`) | 4 | Login, invalid login, add to cart, checkout |
 | Regression (`@regression`) | 9 | Smoke plus locked-out user, empty credentials, sorting, order total |
 | Known bugs (`@known-bug`) | 3 | One test per open defect, marked as expected failure until fixed |
+| API (`@api`) | 5 | Status codes, response structure, filtering, create, 404 |
+| Accessibility (`@a11y`) | 2 | axe-core scan of login and products pages (WCAG 2.0 A/AA) |
 
+The API tests run against [JSONPlaceholder](https://jsonplaceholder.typicode.com), a public practice API, because Sauce Demo has none.
+
+### CI
+
+- **Every push and pull request:** smoke suite (4 tests)
+- **Pushes to `main`, nightly at 05:00 UTC, manual runs:** full suite (19 tests) after smoke passes
+- HTML reports are stored as downloadable artifacts
 Manual test cases automated: TC-01, 02, 03, 04, 06, 08, 11, 13 (8 of 15).
 
 ## Tech stack
@@ -45,6 +54,8 @@ Manual test cases automated: TC-01, 02, 03, 04, 06, 08, 11, 13 (8 of 15).
 - Test data kept separate from test logic
 - Tags for smoke, regression and known-bug suites
 - GitHub Actions for CI
+- API testing with Playwright's request context
+- Accessibility testing with axe-core
 
 ## Project structure
 
@@ -54,7 +65,7 @@ Manual test cases automated: TC-01, 02, 03, 04, 06, 08, 11, 13 (8 of 15).
 ├── fixtures/             # custom Playwright fixtures (page objects, login)
 ├── pages/                # Page Objects
 ├── test-data/            # users, products, checkout data
-├── tests/                # Playwright specs
+├── tests/                # Playwright specs (ui, api/, a11y/)
 ├── playwright.config.ts
 └── .github/workflows/playwright.yml 
 ```
@@ -70,6 +81,8 @@ npm run test:regression     # 9 regression tests
 npm run test:known-bugs     # 3 known-bug tests
 npx playwright test --headed
 npx playwright show-report
+npm run test:api            # 5 API tests
+npm run test:a11y           # 2 accessibility tests
 ```
 
 Useful commands:
