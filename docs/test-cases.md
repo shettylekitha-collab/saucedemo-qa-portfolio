@@ -20,8 +20,8 @@
 |---|---|---|---|---|
 | TC-01 | Login | Login with valid credentials | High | Yes |
 | TC-02 | Login | Login with invalid password | High | Yes |
-| TC-03 | Login | Login with locked-out user | High | No |
-| TC-04 | Login | Login with empty username and password | Medium | No |
+| TC-03 | Login | Login with locked-out user | High | Yes |
+| TC-04 | Login | Login with empty username and password | Medium | Yes |
 | TC-05 | Products | Product list displays all items correctly | High | No |
 | TC-06 | Products | Sort products by price (low to high) | Medium | Yes |
 | TC-07 | Products | Sort products by name (Z to A) | Low | No |
@@ -30,7 +30,7 @@
 | TC-10 | Security | Direct access to inventory page without login | High | No |
 | TC-11 | Checkout | Complete checkout (happy path) | Critical | Yes |
 | TC-12 | Checkout | Checkout with missing first name | Medium | No |
-| TC-13 | Checkout | Order total (item total, tax, total) is calculated correctly | High | No |
+| TC-13 | Checkout | Order total (item total, tax, total) is calculated correctly | High | Yes |
 | TC-14 | Checkout | Cancel checkout returns user to the cart | Low | No |
 | TC-15 | Logout | Logout returns user to login page | Medium | No |
 

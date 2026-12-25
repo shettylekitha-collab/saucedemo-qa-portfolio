@@ -13,5 +13,14 @@ export default defineConfig({
     trace: 'on-first-retry',
     screenshot: 'only-on-failure',
   },
-  projects: [{ name: 'chromium', use: { ...devices['Desktop Chrome'] } }],
+  projects: [{
+      name: 'ui-chromium',
+      testIgnore: '**/api/**',
+      use: { ...devices['Desktop Chrome'] },
+    },
+    {
+      name: 'api',
+      testMatch: '**/api/**/*.spec.ts',
+      use: { baseURL: 'https://jsonplaceholder.typicode.com' },
+    },],
 });
